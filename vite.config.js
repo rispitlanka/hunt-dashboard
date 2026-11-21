@@ -8,6 +8,8 @@ export default defineConfig({
     proxy: {
       '/admin': { target: 'http://localhost:3000', changeOrigin: true },
       '/auth': { target: 'http://localhost:3000', changeOrigin: true },
+      '/perk-hunters/desk': { target: 'http://localhost:3000', changeOrigin: true },
+      '/perk-hunters/prize': { target: 'http://localhost:3000', changeOrigin: true },
     },
   },
 })

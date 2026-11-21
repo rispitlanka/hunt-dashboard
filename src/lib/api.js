@@ -128,6 +128,18 @@ export function banUser(id, reason) {
   })
 }
 
+export function perkHunterDesk(month) {
+  const path = month ? `/perk-hunters/desk?month=${encodeURIComponent(month)}` : '/perk-hunters/desk'
+  return request(path)
+}
+
+export function setPerkHunterPrize(body) {
+  return request('/perk-hunters/prize', { method: 'PUT', body }).then((data) => {
+    dropCache('perk-hunters:')
+    return data
+  })
+}
+
 export function unbanUser(id) {
   return request(`/admin/users/${encodeURIComponent(id)}/unban`, { method: 'POST' }).then((data) => {
     deskChanged()

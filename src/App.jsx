@@ -6,6 +6,7 @@ import { Login } from './pages/Login'
 import { Onboard } from './pages/Onboard'
 import { Owners } from './pages/Owners'
 import { Overview } from './pages/Overview'
+import { PerkHunters } from './pages/PerkHunters'
 import { Posts } from './pages/Posts'
 import { Stores } from './pages/Stores'
 import { Users } from './pages/Users'
@@ -26,6 +27,7 @@ export default function App() {
                 <Route path="content" element={<Posts />} />
                 <Route path="posts" element={<Navigate to="/content" replace />} />
                 <Route path="users" element={<Users />} />
+                <Route path="perk-hunters" element={<PerkHunters />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

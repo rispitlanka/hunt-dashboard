@@ -9,6 +9,7 @@ const links = [
   { to: '/owners', label: 'Store Owners' },
   { to: '/content', label: 'Content' },
   { to: '/users', label: 'Creators' },
+  { to: '/perk-hunters', label: 'Perk Hunters' },
 ]
 
 export function Shell() {
