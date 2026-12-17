@@ -40,7 +40,13 @@ export function FactsSkeleton() {
   )
 }
 
-export function StoreTableSkeleton({ rows = 5, caption = 'Loading stores', actions = false, promotions = false }) {
+export function StoreTableSkeleton({
+  rows = 5,
+  caption = 'Loading stores',
+  actions = false,
+  promotions = false,
+  emailAction = false,
+}) {
   return (
     <div className="table-wrap" aria-busy="true">
       <p className="sr">{caption}</p>
@@ -54,6 +60,7 @@ export function StoreTableSkeleton({ rows = 5, caption = 'Loading stores', actio
             <th scope="col">Videos</th>
             {promotions ? <th scope="col">Promotions</th> : null}
             <th scope="col">Last review</th>
+            {emailAction ? <th scope="col">Email</th> : null}
             {actions ? <th scope="col">Access</th> : null}
           </tr>
         </thead>
@@ -86,6 +93,11 @@ export function StoreTableSkeleton({ rows = 5, caption = 'Loading stores', actio
               <td>
                 <Bone className="bone--date" />
               </td>
+              {emailAction ? (
+                <td>
+                  <Bone className="bone--action" />
+                </td>
+              ) : null}
               {actions ? (
                 <td>
                   <Bone className="bone--action" />

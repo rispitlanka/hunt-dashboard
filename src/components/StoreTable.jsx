@@ -9,8 +9,16 @@ function Tally({ approved, rejected }) {
   )
 }
 
-export function StoreTable({ items, caption = 'Onboarded stores', onBan, onUnban, promotions = false }) {
+export function StoreTable({
+  items,
+  caption = 'Onboarded stores',
+  onBan,
+  onUnban,
+  onSendPromotion,
+  promotions = false,
+}) {
   const manage = Boolean(onBan && onUnban)
+  const emailPromotions = Boolean(onSendPromotion)
 
   return (
     <div className="table-wrap">
@@ -25,6 +33,7 @@ export function StoreTable({ items, caption = 'Onboarded stores', onBan, onUnban
             <th scope="col">Videos</th>
             {promotions ? <th scope="col">Promotions</th> : null}
             <th scope="col">Last review</th>
+            {emailPromotions ? <th scope="col">Email</th> : null}
             {manage ? <th scope="col">Access</th> : null}
           </tr>
         </thead>
@@ -51,6 +60,17 @@ export function StoreTable({ items, caption = 'Onboarded stores', onBan, onUnban
               </td>
               {promotions ? <td className="register__count">{formatCount(store.promotions)}</td> : null}
               <td>{store.lastReviewedAt ? formatDate(store.lastReviewedAt) : 'None yet'}</td>
+              {emailPromotions ? (
+                <td>
+                  <button
+                    type="button"
+                    className="btn btn--small btn--quiet"
+                    onClick={() => onSendPromotion(store)}
+                  >
+                    Send email promotion
+                  </button>
+                </td>
+              ) : null}
               {manage ? (
                 <td>
                   {store.bannedAt ? (

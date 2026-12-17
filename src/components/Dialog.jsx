@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export function Dialog({ open, title, children, onClose }) {
+export function Dialog({ open, title, className = '', children, onClose }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export function Dialog({ open, title, children, onClose }) {
   return (
     <dialog
       ref={ref}
-      className="dialog"
+      className={`dialog ${className}`.trim()}
       onClose={onClose}
       onCancel={(event) => {
         event.preventDefault()

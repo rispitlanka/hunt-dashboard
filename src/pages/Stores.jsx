@@ -5,6 +5,7 @@ import { Dialog } from '../components/Dialog'
 import { Field } from '../components/Field'
 import { Page } from '../components/Page'
 import { Pager } from '../components/Pager'
+import { PromotionMailDialog } from '../components/PromotionMailDialog'
 import { StoreTableSkeleton } from '../components/Skeleton'
 import { StoreTable } from '../components/StoreTable'
 import { describedBy } from '../lib/form'
@@ -23,6 +24,7 @@ export function Stores() {
     listStores({ q, offset, limit: LIMIT, sort: 'newest' }),
   )
   const [pending, setPending] = useState(null)
+  const [promoStore, setPromoStore] = useState(null)
   const [reason, setReason] = useState('')
   const [reasonError, setReasonError] = useState('')
   const [actionError, setActionError] = useState('')
@@ -103,13 +105,14 @@ export function Stores() {
           />
         </label>
       </form>
-      {state.status === 'loading' ? <StoreTableSkeleton actions promotions /> : null}
+      {state.status === 'loading' ? <StoreTableSkeleton actions promotions emailAction /> : null}
       {state.status === 'error' ? <Banner tone="error">{state.error.message}</Banner> : null}
       {state.status === 'ready' && items.length ? (
         <>
           <StoreTable
             promotions
             items={items}
+            onSendPromotion={(store) => setPromoStore(store)}
             onBan={(store) => {
               setReason('')
               setReasonError('')
@@ -175,6 +178,8 @@ export function Stores() {
           </>
         ) : null}
       </Dialog>
+
+      <PromotionMailDialog store={promoStore} onClose={() => setPromoStore(null)} />
     </Page>
   )
 }
