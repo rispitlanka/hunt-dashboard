@@ -1,7 +1,7 @@
 import { dropCache } from './cache'
 import { clearSession, getToken } from './session'
 
-const base = import.meta.env.VITE_API_URL ?? ''
+const base = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
 
 let onUnauthorized = () => {}
 
@@ -96,6 +96,17 @@ export function unbanStore(id) {
   return request(`/admin/stores/${encodeURIComponent(id)}/unban`, { method: 'POST' }).then((data) => {
     deskChanged()
     return data
+  })
+}
+
+export function getStorePromotionsCatalog(id) {
+  return request(`/admin/stores/${encodeURIComponent(id)}/promotions-catalog`)
+}
+
+export function sendStorePromotionEmail(id, body) {
+  return request(`/admin/stores/${encodeURIComponent(id)}/send-promotion`, {
+    method: 'POST',
+    body,
   })
 }
 
